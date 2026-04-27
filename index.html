@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>שגרה שעובדת - הירדמות קלה וחיבור מחזורי שינה תוך 72 שעות</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Assistant', sans-serif;
+      background-color: #fbf9f4;
+      color: #333;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.75;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 20px; }
+
+    .bg-light { background-color: #fbf9f4; }
+    .bg-warm  { background-color: #eee6de; }
+
+    strong { color: #c7805e; font-weight: 700; }
+
+    .divider {
+      width: 56px; height: 4px; background-color: #c7805e;
+      border-radius: 2px; margin: 0 auto 36px;
+    }
+
+    .section-title {
+      font-size: 1.85rem; font-weight: 800; color: #c7805e;
+      margin-bottom: 28px; line-height: 1.4; text-align: center;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background-color: #fbf9f4;
+      text-align: center;
+      padding: 0 0 40px;
+      animation: fadeInUp 0.65s ease both;
+    }
+
+    .hero-pain-bar {
+      background-color: #eee6de;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+    }
+
+    .hero-pain {
+      display: block; font-size: 1.1rem; font-weight: 700;
+      color: #111; letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem; font-weight: 800; color: #c7805e;
+      line-height: 1.5; margin-bottom: 22px;
+      max-width: 780px; margin-left: auto; margin-right: auto;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem; color: #666; max-width: 580px;
+      margin: 0 auto 44px; line-height: 1.85;
+    }
+
+    .hero-cta {
+      background-color: #c7805e; color: #fff; font-weight: 700;
+      padding: 17px 48px; border-radius: 50px; text-decoration: none;
+      font-size: 1.15rem; display: inline-block; transition: background-color 0.2s;
+    }
+    .hero-cta:hover { background-color: #d2987c; }
+
+    /* ===== IDENTIFICATION ===== */
+    .identification { background-color: #eee6de; text-align: center; }
+
+    .identification .body {
+      font-size: 1.07rem; color: #444;
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .identification .body p { margin-bottom: 18px; line-height: 1.9; }
+    .identification .body p:last-child { margin-bottom: 0; }
+    .identification .body .big {
+      font-size: 1.35rem; font-weight: 800; color: #333; margin-bottom: 22px;
+    }
+
+    /* ===== CONNECTION / STORY ===== */
+    .connection { background-color: #fbf9f4; text-align: center; }
+
+    .connection-lead {
+      font-size: 1.2rem; font-weight: 700; color: #c7805e;
+      line-height: 1.9; margin-bottom: 36px;
+    }
+
+    .connection-body {
+      font-size: 1.05rem; color: #444;
+      max-width: 680px; margin: 0 auto; text-align: right;
+    }
+    .connection-body p { margin-bottom: 18px; line-height: 1.9; }
+    .connection-body p:last-child { margin-bottom: 0; }
+
+    /* ===== SOCIAL PROOF ===== */
+    .social-proof { background-color: #eee6de; text-align: center; }
+
+    .social-lead {
+      font-size: 1.1rem; color: #666;
+      max-width: 620px; margin: 0 auto 44px; line-height: 1.85;
+    }
+
+    .testimonials-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .testimonial-img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ===== BENEFITS ===== */
+    .benefits-section {
+      background-color: #fbf9f4;
+      text-align: center;
+      padding-bottom: 130px;
+    }
+
+    .benefits-stack {
+      display: flex; flex-direction: column; gap: 18px;
+      max-width: 680px; margin: 0 auto;
+    }
+
+    .benefit-card {
+      background-color: #e7dcd3; border-radius: 16px;
+      padding: 22px 20px; display: flex; gap: 16px;
+      align-items: flex-start; text-align: right;
+      opacity: 0; transform: translateX(70px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .benefit-card.animate-in { opacity: 1; transform: translateX(0); }
+    .benefit-card:nth-child(1) { transition-delay: 0s; }
+    .benefit-card:nth-child(2) { transition-delay: 0.1s; }
+    .benefit-card:nth-child(3) { transition-delay: 0.2s; }
+    .benefit-card:nth-child(4) { transition-delay: 0.3s; }
+    .benefit-card:nth-child(5) { transition-delay: 0.4s; }
+
+    .benefit-icon { font-size: 1.9rem; flex-shrink: 0; line-height: 1; }
+    .benefit-card h3 { font-size: 1.05rem; font-weight: 700; color: #c7805e; margin-bottom: 6px; }
+    .benefit-card p { font-size: 0.95rem; color: #555; line-height: 1.65; }
+
+    /* ===== OFFER / SYLLABUS ===== */
+    .offer-section { background-color: #eee6de; padding-top: 0; text-align: center; }
+
+    .course-cover-img {
+      display: block;
+      width: 380px;
+      max-width: 90%;
+      margin: 0 auto 40px;
+    }
+
+    .chapter-list {
+      list-style: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f0ebe6;
+    }
+    .chapter-list li {
+      font-size: 0.88rem;
+      color: #888;
+      padding: 6px 0;
+      border-bottom: 1px solid #f5f2ef;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .chapter-list li:last-child { border-bottom: none; }
+    .chapter-arrow { color: #c7805e; font-size: 0.75rem; flex-shrink: 0; }
+
+    /* Intro card */
+    .intro-card {
+      background: #fff; border-radius: 18px; padding: 24px 26px;
+      max-width: 740px; margin: 0 auto 24px;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+      border-right: 5px solid #c7805e; text-align: right;
+    }
+    .intro-card h3 { font-size: 1.05rem; font-weight: 700; color: #c7805e; margin-bottom: 8px; }
+    .intro-card p { font-size: 0.97rem; color: #555; line-height: 1.75; }
+
+    /* Module cards */
+    .modules-new { display: flex; flex-direction: column; gap: 22px; max-width: 740px; margin: 0 auto; }
+
+    .module-card-new {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.09); text-align: right;
+    }
+    .module-header {
+      background: linear-gradient(135deg, #c7805e 0%, #d4977a 100%);
+      padding: 22px 26px; color: #fff;
+    }
+    .module-label {
+      font-size: 0.78rem; opacity: 0.85; display: block;
+      margin-bottom: 7px; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .module-mystery-title {
+      font-size: 1.15rem; font-weight: 800; line-height: 1.5;
+    }
+    .module-body { padding: 20px 26px; }
+    .module-promise-label {
+      font-size: 0.8rem; font-weight: 700; color: #c7805e;
+      margin-bottom: 8px; letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .module-promise-text { font-size: 0.97rem; color: #555; line-height: 1.75; }
+
+    .module-card-new.bonus .module-header {
+      background: linear-gradient(135deg, #c7805e 0%, #d4977a 100%);
+    }
+
+    /* ===== WHO IT'S FOR ===== */
+    .for-section { background-color: #fbf9f4; text-align: center; }
+    .for-intro {
+      font-size: 1.05rem; color: #666;
+      max-width: 660px; margin: 0 auto 36px; line-height: 1.9;
+    }
+    .for-list { list-style: none; max-width: 700px; margin: 0 auto; text-align: right; }
+    .for-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 1.05rem; color: #444; padding: 14px 0;
+      border-bottom: 1px solid #e7dcd3; line-height: 1.65;
+    }
+    .for-list li:last-child { border-bottom: none; }
+    .for-check { color: #c7805e; font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ===== FAQ ===== */
+    .faq-section { background-color: #eee6de; text-align: center; }
+    .faq-list { max-width: 740px; margin: 0 auto; text-align: right; }
+    .faq-item {
+      background-color: #fff; border-radius: 14px; padding: 22px 24px;
+      margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q { font-size: 1.03rem; font-weight: 700; color: #c7805e; margin-bottom: 10px; }
+    .faq-a { font-size: 0.96rem; color: #555; line-height: 1.8; }
+
+    /* ===== CTA ===== */
+    .cta-section { background-color: #fbf9f4; text-align: center; padding: 80px 20px; }
+    .cta-section h2 { font-size: 1.85rem; font-weight: 800; color: #c7805e; margin-bottom: 12px; }
+    .cta-lead { font-size: 1.05rem; color: #666; margin-bottom: 28px; line-height: 1.8; }
+    .price-badge {
+      display: inline-block; background-color: #c7805e; color: #fff;
+      font-size: 1.45rem; font-weight: 800; padding: 10px 32px;
+      border-radius: 50px; margin-bottom: 36px;
+    }
+    .cta-form { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .email-input {
+      width: 100%; padding: 14px 22px; font-size: 1rem;
+      font-family: 'Assistant', sans-serif; border: 2px solid #e7dcd3;
+      border-radius: 50px; background-color: #fff; text-align: right;
+      direction: rtl; outline: none; transition: border-color 0.2s; color: #333;
+    }
+    .email-input:focus { border-color: #c7805e; }
+    .email-input::placeholder { color: #bbb; }
+    .cta-button {
+      background-color: #c7805e; color: #fff; font-weight: 700;
+      padding: 17px 40px; border-radius: 50px; font-size: 1.15rem;
+      display: block; width: 100%;
+      transition: background-color 0.2s, opacity 0.2s;
+      cursor: pointer; border: none; font-family: 'Assistant', sans-serif;
+    }
+    .cta-button:hover:not(:disabled) { background-color: #d2987c; }
+    .cta-button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .checkbox-label {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; color: #777; cursor: pointer; line-height: 1.55;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px; height: 18px; flex-shrink: 0;
+      accent-color: #c7805e; margin-top: 3px; cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    footer { background-color: #e7dcd3; padding: 30px 20px; text-align: center; font-size: 0.85rem; color: #999; }
+    footer a { color: #c7805e; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.65rem; }
+      .section-title { font-size: 1.5rem; }
+      .module-mystery-title { font-size: 1rem; }
+      .connection-lead { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================
+       HERO
+       =================================================== -->
+  <section class="hero">
+    <div class="hero-pain-bar">
+      <span class="hero-pain">ההרדמות והלילות הפכו למאבק בלתי פוסק?</span>
+    </div>
+    <div class="container">
+      <img src="title.png" alt="הירדמות קלה וחיבור מחזורי שינה תוך 72 שעות בלבד" style="width:100%; max-width:560px; display:block; margin:0 auto 12px;">
+      <p class="subtitle" style="color:#111; font-weight:700; margin-bottom:24px;">הדרך לשגרת שינה רגועה, בלי שיטות של ״לתת לילד לבכות״ ובלי מאבקים מתישים</p>
+      <a href="#cta" class="hero-cta">גם אני רוצה לגלות את סוד שגרת השינה!</a>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       פסקת הזדהות
+       =================================================== -->
+  <section class="identification">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">אם נדמה לך שרק את חווה את זה...</h2>
+      <div class="body">
+        <p class="big">את עייפה. ממש עייפה.</p>
+        <p>לא הסוג של עייפות שנעלמת אחרי לילה טוב.<br>
+        אלא אותה עייפות כבדה שמצטברת לילה אחרי לילה.</p>
+
+        <p>שעת ההשכבה הפכה למלחמה.<br>
+        ניסית הכל - נסיעות ברכב, הנקה עד שנרדם, שעה של נדנוד.<br>
+        כל פתרון עובד יום אחד ומחר כבר לא.</p>
+
+        <p>את הולכת לישון עם הלב מלא שאלות:<br>
+        <strong>״האם עשיתי משהו לא נכון? האם הילד שלי בסדר?״</strong></p>
+
+        <p>ובלילה - היקיצות. אחת. שתיים. שלוש. לפעמים יותר.<br>
+        את קמה חצי ישנה, לא תמיד בטוחה מה הוא צריך,<br>
+        ומנסה להרדים אותו כמה שיותר מהר.</p>
+
+        <p>את אוהבת אותו כל כך.<br>
+        ובדיוק בגלל זה, <strong>העייפות מורגשת אפילו יותר.</strong><br>
+        כי את רוצה להיות נוכחת, סבלנית, שמחה ביחד איתו.<br>
+        ובמקום זה את מוצאת את עצמך שרה רק אחרי קצת אוויר לנשום.</p>
+
+        <p><strong>את לא לבד. ואת לא עושה שום דבר לא נכון.</strong><br>
+        פשוט עדיין לא מצאת את הכלי המדויק<br>
+        שמתאים לביולוגיה של הילד שלך.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       פסקת חיבור - הסיפור של אפי (ללא כותרת)
+       =================================================== -->
+  <section class="connection bg-light">
+    <div class="container">
+      <div class="divider"></div>
+      <p class="connection-lead">
+        רגע לפני שממשיכים -<br>
+        אני רוצה לספר לך משהו אישי.<br>
+        לא כי זה נחמד לדעת.<br>
+        אלא כי זה בדיוק מה שהביא אותי לבנות את מה שתמצאי כאן.
+      </p>
+      <div class="connection-body">
+        <p>הכל התחיל מהרגע שהפכתי לאמא.</p>
+
+        <p>למרות כל הידע שצברתי, מצאתי את עצמי עומדת <strong>חסרת אונים</strong> מול לילות ללא שינה ומאבקי כוח בלתי פוסקים.</p>
+
+        <p>הרגשתי שהעייפות משתלטת על הנחת ההורית שלי.<br>
+        שאני אמא שיודעת לתת עצות לכולם - אבל בבית שלי? לא ידעתי מה לעשות.</p>
+
+        <p>מתוך הקושי הזה, ומתוך <strong>רצון עמוק למצוא דרך שמכבדת את הילד</strong> מבלי לוותר על השפיות שלי, יצאתי לחקור.</p>
+
+        <p>פיתחתי גישה שמשלבת <strong>הבנה פיזיולוגית עמוקה</strong> לצד <strong>הקשבה לצרכים הרגשיים.</strong><br>
+        בלי בכי. בלי עזיבה. בלי שיטות שמנוגדות לערכים שלך.</p>
+
+        <p>היום, כשאני מלווה <strong>אלפי הורים,</strong> אני יודעת דבר אחד בוודאות:<br>
+        <em>שגרה היא לא כלא - היא החופש שלך ושל הילד שלך.</em></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       הוכחות חברתיות
+       =================================================== -->
+  <section class="social-proof bg-warm">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">זה עבד להן וזה יעבוד גם לך!</h2>
+      <p class="social-lead">
+        אני לא מבקשת שתאמיני לי.<br>
+        תקראי מה שאמהות שעברו את התהליך כותבות:
+      </p>
+      <div class="testimonials-grid">
+        <img src="testimonial-2.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+        <img src="testimonial-5.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+        <img src="testimonial-3.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+        <img src="testimonial-1.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+        <img src="testimonial-4.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+        <img src="testimonial-6.png.jpeg" alt="עדות לקוחה" class="testimonial-img">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       יתרונות
+       =================================================== -->
+  <section class="benefits-section bg-light">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">עם מה את הולכת לצאת מכאן?</h2>
+      <div class="benefits-stack">
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🌙</div>
+          <div>
+            <h3>הירדמויות נינוחות</h3>
+            <p>הילד שלך לומד להירדם ברוגע ובביטחון.<br>בלי דמעות, בלי מאבקים.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">💤</div>
+          <div>
+            <h3>שיפור רצף השינה</h3>
+            <p>כלים מעשיים לחיבור מחזורי שינה.<br>פחות יקיצות לילה - לך ולילד שלך.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🧠</div>
+          <div>
+            <h3>ביטחון וידע מקצועי</h3>
+            <p>סוף לניסוי וטעייה.<br>ארגז כלים ברור שמסביר בדיוק מה לעשות בכל שלב.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">⏰</div>
+          <div>
+            <h3>שגרה מנצחת במינימום זמן</h3>
+            <p>סדר יום גמיש שמותאם לביולוגיה של הילד שלך.<br>פחות התנגדויות, לילה שקט יותר.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">❤️</div>
+          <div>
+            <h3>חיזוק הקשר וסמכות הורית</h3>
+            <p>גבולות מתוך כבוד ואהבה.<br>אווירה רגועה ותחושת שליטה ונחת שמחזירה אותך לעצמך.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       ההצעה - סילבוס
+       (התמונה course-mockup.png צריכה להיות באותה תיקיה)
+       =================================================== -->
+  <section class="offer-section">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">אז... איך בדיוק עושים את זה?</h2>
+      <img src="course-mockup-transparent.png" alt="שגרה שעובדת - הקורס" class="course-cover-img">
+
+      <div class="intro-card">
+        <h3>מבוא: מעבר למספרים ולטבלאות</h3>
+        <p>לפני שמתחילים - תביני למה לא הצלחת עד עכשיו.<br>
+        ואיך גישה אחת פשוטה תשנה את הכל, כבר מהיום הראשון.</p>
+        <ul class="chapter-list">
+          <li><span class="chapter-arrow">▸</span> למה שגרת שינה היא לא סדר יום?</li>
+        </ul>
+      </div>
+
+      <div class="modules-new">
+
+        <div class="module-card-new">
+          <div class="module-header">
+            <span class="module-label">מודול 1</span>
+            <div class="module-mystery-title">הסוד שאף יועצת לא גילתה לך - ומה הוא עושה למוח של הילד שלך</div>
+          </div>
+          <div class="module-body">
+            <div class="module-promise-label">את תצאי עם -</div>
+            <p class="module-promise-text">
+              היכולת לזהות בדיוק מה הילד שלך צריך, בכל רגע נתון.<br>
+              לא ניחושים - ביטחון אמיתי.<br>
+              שגרת יום שהיא שלך, גמישה, ושעובדת.
+            </p>
+            <ul class="chapter-list">
+              <li><span class="chapter-arrow">▸</span> הפעולות שחוזרות והופכות לעוגן</li>
+              <li><span class="chapter-arrow">▸</span> כוחם של טקסים</li>
+              <li><span class="chapter-arrow">▸</span> טקס שינה</li>
+              <li><span class="chapter-arrow">▸</span> טקס בוקר</li>
+              <li><span class="chapter-arrow">▸</span> מסלול המענה לצורך</li>
+              <li><span class="chapter-arrow">▸</span> מה לגבי טבלת חלונות ערות?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card-new">
+          <div class="module-header">
+            <span class="module-label">מודול 2</span>
+            <div class="module-mystery-title">מה קורה בדיוק 20 דקות לפני השינה - שקובע אם הלילה יהיה שקט או לא</div>
+          </div>
+          <div class="module-body">
+            <div class="module-promise-label">את תצאי עם -</div>
+            <p class="module-promise-text">
+              שגרת ערב שמכינה את הילד לשינה.<br>
+              בלי מאבקים, בלי בכי, בלי ניחושים.<br>
+              טקס שעובד - כל לילה.
+            </p>
+            <ul class="chapter-list">
+              <li><span class="chapter-arrow">▸</span> מיישמים שגרה בכל הרדמה</li>
+              <li><span class="chapter-arrow">▸</span> להוריד הילוך ולהירדם</li>
+              <li><span class="chapter-arrow">▸</span> דוגמה ליישום הפחתת גירויים הדרגתית</li>
+              <li><span class="chapter-arrow">▸</span> סיכום</li>
+              <li><span class="chapter-arrow">▸</span> יש לנו שגרה שעובדת</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card-new bonus">
+          <div class="module-header">
+            <span class="module-label">בונוס 1</span>
+            <div class="module-mystery-title">הקשר הנסתר בין האינסטינקט שלך לבין שינת הילד שלך - ולמה להתעלם ממנו הוא הטעות הגדולה ביותר</div>
+          </div>
+          <div class="module-body">
+            <div class="module-promise-label">את תצאי עם -</div>
+            <p class="module-promise-text">
+              ביטחון עצמי של אמא שיודעת.<br>
+              לא רק מה לעשות - אלא למה זה עובד.<br>
+              כלים שמחזקים את הקשר, בלי לוותר על השינה.
+            </p>
+            <ul class="chapter-list">
+              <li><span class="chapter-arrow">▸</span> טקס שינה זה לא תורה מסיני</li>
+              <li><span class="chapter-arrow">▸</span> מה שמרגיש לך נכון, הוא בוודאי נכון</li>
+              <li><span class="chapter-arrow">▸</span> פרידה</li>
+              <li><span class="chapter-arrow">▸</span> חפץ מעבר</li>
+              <li><span class="chapter-arrow">▸</span> כשהקצב בגוף גבוה</li>
+              <li><span class="chapter-arrow">▸</span> חיבוק אוקסיטוצין</li>
+              <li><span class="chapter-arrow">▸</span> דמיון מודרך</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-card-new bonus">
+          <div class="module-header">
+            <span class="module-label">בונוס 2</span>
+            <div class="module-mystery-title">מה קורה לשינה כשהחיים קורים? (וזה תמיד קורה)</div>
+          </div>
+          <div class="module-body">
+            <div class="module-promise-label">את תצאי עם -</div>
+            <p class="module-promise-text">
+              כלים לשמור על הישגי השינה גם בחופשות, מחלות ושינויים.<br>
+              בלי להתחיל מאפס.<br>
+              בלי לאבד את כל מה שבנית.
+            </p>
+            <ul class="chapter-list">
+              <li><span class="chapter-arrow">▸</span> הרצאה: שינה תחת אש</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       למי הקורס מתאים
+       =================================================== -->
+  <section class="for-section bg-light">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">למי הקורס מתאים?</h2>
+      <p class="for-intro">
+        הקורס מיועד לאמהות לילדים מגיל <strong>5 חודשים ועד גיל שנה וחצי.</strong><br>
+        הכלים מותאמים התפתחותית לכל שלב -<br>
+        מביסוס ראשוני של מחזורי שינה, ועד התמודדות עם קשיי פרידה של פעוטות.
+      </p>
+      <ul class="for-list">
+        <li><span class="for-check">✓</span> את נאבקת כל לילה עם הרדמה, והמחזור חוזר שוב ושוב</li>
+        <li><span class="for-check">✓</span> ניסית הכל ולא יודעת לאן לפנות עוד</li>
+        <li><span class="for-check">✓</span> את רוצה שיטה שמכבדת את הילד, בלי בכי ובלי עזיבה</li>
+        <li><span class="for-check">✓</span> את רוצה להבין את ה"למה" - לא רק לקבל הוראות</li>
+        <li><span class="for-check">✓</span> העייפות גוזלת ממך את הנאת ההורות</li>
+        <li><span class="for-check">✓</span> יש לך יותר מילד אחד, וצריכה שגרה שעובדת לכל המשפחה</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       שאלות נפוצות
+       =================================================== -->
+  <section class="faq-section bg-warm">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">שאלות שאמהות שואלות לפני שמצטרפות</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q">״זה אומר שאצטרך לתת לילד שלי לבכות?״</div>
+          <div class="faq-a">ממש לא. הגישה שלי מבוססת על כבוד וחיבור. אנחנו לא נוטשים את הילד, אלא מעניקים לו מענה וביטחון תוך כדי שאנחנו מלמדים אותו מיומנות חדשה. אנחנו לא משאירים את התינוק לבכות - ובמידה ויש בכי, אנחנו לא מחכים לראות אם הוא מפסיק לבד. גם לא דקה אחת.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">״הילד שלי עקשן במיוחד - זה באמת יעבוד תוך 3 ימים?״</div>
+          <div class="faq-a">כן. כשאת פועלת לפי תוכנית מסודרת ועקבית שמתאימה לצרכים הביולוגיים של הילד שלך, הגוף והנפש מגיבים מהר מאוד. השינוי הראשוני מורגש כבר ב-72 השעות הראשונות. כבר נתקלתי במקרים שזה קרה כבר ביום השני ליישום!</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">״מה אם יש לי עוד ילדים בבית? זה אפשרי?״</div>
+          <div class="faq-a">בוודאי. הקורס נותן דגש על שגרה משפחתית רחבה והלו"ז הוא שלך. גם כשיש אחים בתמונה אפשר ליישם את הדברים - כדי שכולם יוכלו ליהנות מערב שקט.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">״ניסיתי כבר את כל היועצות - מה שונה כאן?״</div>
+          <div class="faq-a">כאן אנחנו לא מטפלים רק בסימפטום - הקושי בהרדמה או בהתעוררויות. אנחנו בונים את היסודות, מהפעילות ביום ועד לביטחון ההורי שלך. כשהבסיס יציב, השינה מסתדרת כמעט מעצמה.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">״אנחנו עדיין מניקים - הקורס רלוונטי עבורי?״</div>
+          <div class="faq-a">בהחלט כן. הקורס לא מחייב גמילה מהנקה ולא מתנגש איתה. הגישה מסייעת ליצור שגרת שינה גם עם הנקה, תוך הבנה של הצרכים התזונתיים והרגשיים של הילד בכל שלב.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">״כמה זמן לוקח לצפות בקורס ולראות תוצאות?״</div>
+          <div class="faq-a">הקורס מחולק למודולים קצרים שאפשר לצפות בהם לפי קצב שמתאים לך. רוב האמהות מתחילות ליישם כבר אחרי הצפייה הראשונה ומדווחות על שיפור ב-72 השעות הראשונות. הגישה לקורס היא מיידית וללא הגבלת זמן - כך שתמיד תוכלי לחזור ולרענן.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       CTA
+       =================================================== -->
+  <section class="cta-section bg-light" id="cta">
+    <div class="container">
+      <h2>מוכנה לשינוי אמיתי?</h2>
+      <p class="cta-lead">
+        הצטרפי עכשיו וקבלי גישה מיידית לקורס המלא.<br>
+        צפייה מרגע הרכישה, ללא הגבלת זמן.
+      </p>
+      <div class="price-badge">₪197 בלבד</div>
+      <div class="cta-form">
+        <input
+          type="email"
+          id="emailInput"
+          class="email-input"
+          placeholder="כתבי כאן את כתובת המייל שלך"
+          oninput="checkForm()"
+          autocomplete="email"
+        />
+        <button
+          class="cta-button"
+          id="ctaBtn"
+          onclick="goToPayment()"
+          disabled
+        >
+          גם אני רוצה לגלות את סוד שגרת השינה!
+        </button>
+        <label class="checkbox-label">
+          <input type="checkbox" id="consentCheck" onchange="checkForm()"/>
+          <span>אני מאשרת קבלת עדכונים ותוכן שיווקי מאפי רותם לכתובת המייל שלי.</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       FOOTER
+       =================================================== -->
+  <footer>
+    <p>
+      © 2025 אפי רותם - מדריכת הורים ויועצת שינה &nbsp;|&nbsp;
+      <a href="https://www.instagram.com/efi.rotem" target="_blank" rel="noopener">אינסטגרם</a>
+    </p>
+  </footer>
+
+
+  <script>
+    // ===== Benefits slide-in from right =====
+    const benefitObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.benefit-card').forEach(card => {
+      benefitObserver.observe(card);
+    });
+
+    // ===== Form validation =====
+    function checkForm() {
+      var email   = document.getElementById('emailInput').value.trim();
+      var consent = document.getElementById('consentCheck').checked;
+      var btn     = document.getElementById('ctaBtn');
+      var valid   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      btn.disabled = !(valid && consent);
+    }
+
+    function goToPayment() {
+      var email   = document.getElementById('emailInput').value.trim();
+      var consent = document.getElementById('consentCheck').checked;
+      var valid   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (valid && consent) {
+        window.open('https://secure.cardcom.solutions/EA/EA5/P8S3tE3OO06tOJLhQYZKZA/PaymentSP', '_blank');
+      }
+    }
+  </script>
+
+</body>
+</html>
